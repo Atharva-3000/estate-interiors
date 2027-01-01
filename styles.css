@@ -1617,3 +1617,87 @@ a.nav-cta:active,
   .service-detail-grid { grid-template-columns: repeat(2, 1fr); }
   .map-placeholder { height: 340px; }
 }
+
+/* ============================================================
+   Project sheet · brief · slip
+   ============================================================ */
+[hidden] { display: none !important; }
+
+/* Cards */
+.card-open { position: absolute; inset: 0; z-index: 2; border: 0; background: none; border-radius: inherit; cursor: pointer; }
+.card-open:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+/* Sheet */
+.sheet { width: min(1240px, calc(100vw - 32px)); max-width: none; height: min(760px, calc(100dvh - 32px)); max-height: none; margin: auto; padding: 14px; border: 0; background: var(--white); color: var(--ink); overflow: hidden; }
+.sheet[open] { display: grid; grid-template-rows: minmax(180px, 38%) 1fr; animation: layDown .75s var(--ease-out); }
+@keyframes layDown { from { transform: translateY(70px) rotate(1.4deg); opacity: 0; } }
+.sheet::before { content: ''; position: absolute; inset: 14px; border: 1.5px solid var(--ink); pointer-events: none; z-index: 2; }
+.sheet::backdrop { background: rgba(23,32,28,.7); animation: dim .5s ease; }
+@keyframes dim { from { opacity: 0; } }
+.sheet-image { overflow: hidden; background: var(--paper-deep); min-height: 0; }
+.sheet-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sheet-block { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-top: 1.5px solid var(--ink); overflow-y: auto; min-height: 0; }
+.sheet-block form { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--moss); }
+.sheet-block form button { width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; background: none; font-size: 15px; cursor: pointer; }
+.sheet-block h2 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.02; margin: 0; outline: 0; }
+.sheet-block > p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.sheet-block dl { margin: 0 0 4px; border-top: 1px solid var(--line); }
+.sheet-block dl div { display: grid; grid-template-columns: 90px 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.sheet-block dt { color: var(--muted); }
+.sheet-block dd { margin: 0; font-weight: 500; }
+.sheet-block .button { width: 100%; flex: none; justify-content: space-between; }
+.sheet-turn { display: flex; justify-content: space-between; margin-top: auto; }
+.sheet-turn button { min-height: 44px; border: 0; background: none; padding: 0 2px; font: 600 13px 'Inter', sans-serif; color: var(--ink); cursor: pointer; }
+.sheet-turn button:hover { color: var(--moss); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Phone menu: the blurred header is its containing block, so give it a height */
+@media (max-width: 899px) { .site-nav.is-open { top: 100%; bottom: auto; height: 100dvh; padding-bottom: 180px; } }
+
+/* Brief */
+.has-note input { border-color: #a4532f !important; }
+.has-note::after { content: attr(data-note); font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 500; color: #a4532f; }
+.button.is-drafting { pointer-events: none; justify-content: center !important; background: var(--ink-soft); }
+.button.is-drafting::after { content: ''; position: absolute; left: 0; bottom: 0; height: 12px; width: 100%; background: repeating-linear-gradient(90deg, var(--gold-light) 0 1px, transparent 1px 8px) bottom / 100% 6px no-repeat, repeating-linear-gradient(90deg, var(--gold-light) 0 1px, transparent 1px 40px) bottom / 100% 12px no-repeat; animation: measure 1.5s linear; }
+@keyframes measure { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.brief { position: relative; outline: 0; animation: layDown .7s var(--ease-out); }
+.contact-panel .brief { padding: var(--sp-xl) var(--sp-lg); background: var(--white); }
+.brief-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; border: 1.5px solid var(--ink); font-size: 13px; font-weight: 600; }
+.brief-head p { margin: 0; }
+.brief-head span { font-weight: 400; color: var(--muted); }
+.brief h3 { margin: 0 !important; padding: 26px 16px 18px; border-inline: 1.5px solid var(--ink); }
+.brief dl { margin: 0; border: 1.5px solid var(--ink); border-top: 0; }
+.brief dl div { display: grid; grid-template-columns: 88px 1fr; border-top: 1px solid var(--line); font-size: 14px; }
+.brief dt { padding: 11px 8px 11px 16px; color: var(--muted); border-right: 1px solid var(--line); }
+.brief dd { margin: 0; padding: 11px 16px; font-weight: 500; overflow-wrap: anywhere; }
+.brief-stamp { position: absolute; right: 22px; top: 58px; padding: 8px 13px; border: 2.5px solid #a4532f; border-radius: 8px; color: #a4532f; font-size: 13px; line-height: 1.2; font-weight: 700; text-align: center; rotate: -9deg; opacity: .85; mix-blend-mode: multiply; animation: stamp .45s .55s cubic-bezier(.3,0,.2,1.4) backwards; }
+@keyframes stamp { from { transform: scale(2.6); opacity: 0; } 70% { transform: scale(.94); } }
+.contact-panel .brief-stamp { right: calc(var(--sp-lg) + 18px); top: calc(var(--sp-xl) + 56px); }
+.brief-next { margin: 18px 0; font-size: 15px; color: var(--ink-soft); }
+.brief-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.brief-actions .button { flex: 1 1 210px; }
+.brief-edit { display: block; min-height: 44px; margin: 8px auto 0; border: 0; background: none; font: 600 13px 'Inter', sans-serif; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.filter-count { margin: 0 0 0 auto; align-self: center; font-size: 13px; color: var(--muted); }
+.map-placeholder iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.55) sepia(.12); }
+
+/* Slip */
+.slip { position: fixed; inset: auto 24px 24px auto; margin: 0; align-items: center; gap: 18px; width: min(400px, calc(100vw - 32px)); padding: 20px 22px 18px; border: 0; background: linear-gradient(var(--line), var(--line)) 0 10px / 100% 1px no-repeat var(--white); color: var(--ink); box-shadow: var(--shadow-float); transform: translateY(140%) rotate(5deg); transition: transform .6s var(--ease-out), overlay .6s allow-discrete, display .6s allow-discrete; }
+.slip:popover-open { display: flex; transform: none; }
+@starting-style { .slip:popover-open { transform: translateY(140%) rotate(5deg); } }
+.slip b { flex: none; padding: 6px 9px; border: 2px solid var(--moss); border-radius: 6px; color: var(--moss); font-size: 12px; rotate: -8deg; }
+.slip:popover-open b { animation: stamp .4s .35s cubic-bezier(.3,0,.2,1.4) backwards; }
+.slip p { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; }
+
+@media (pointer: coarse) { .contact-form input, .contact-form select, .contact-form textarea, .form-input, .form-select, .form-textarea { font-size: 16px; } .filter-btn { min-height: 44px; } }
+@media (max-width: 899px) { .slip { inset: auto 16px 92px 16px; width: auto; } .filter-count { flex: 1 0 100%; margin: 6px 0 0; } }
+@media (min-width: 900px) { .sheet[open] { grid-template: 1fr / 1.55fr 1fr; } .sheet-block { border-top: 0; border-left: 1.5px solid var(--ink); padding: 30px 34px 22px; } }
+@media (max-width: 420px) { .contact-form-standalone, .contact-form, .contact-panel .brief { padding: var(--sp-lg) var(--sp-md); } .contact-panel .brief-stamp { right: 38px; top: 94px; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .brief, .brief-stamp, .slip b, .is-drafting::after { animation: none !important; } }
+
+/* Long email addresses wrap instead of widening small phones */
+.contact-page-grid > *, .contact-info-item { min-width: 0; }
+.contact-info-item a, .contact-links strong { overflow-wrap: anywhere; }
+
+/* Typed text was inheriting the tiny uppercase label style */
+.contact-form input, .contact-form select, .contact-form textarea, .form-input, .form-select, .form-textarea { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; }
+@media (pointer: coarse) { .contact-form input, .contact-form select, .contact-form textarea, .form-input, .form-select, .form-textarea { font-size: 16px; } }
+@media (max-width: 639px) { .topline-rule ~ span { display: none; } }
+@media (max-width: 359px) { .contact-info-item a { font-size: 13px; } }

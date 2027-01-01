@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -92,14 +92,9 @@
           </div>
         </div>
 
-        <!-- Map Placeholder -->
+        <!-- Map -->
         <div class="map-placeholder" style="margin-top:var(--sp-md)" data-anim>
-          <div class="map-placeholder-pin">
-            <span class="map-pin-icon">📍</span>
-            <strong>Estate Lookup Interiors</strong>
-            <span style="font-size:12px;color:var(--muted);text-align:center">14, Jodhpur Gardens, Jodhpur Park,<br>Kolkata 700045</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=14%2C%20Jodhpur%20Gardens%2C%20Jodhpur%20Park%2C%20Kolkata%20700045" target="_blank" rel="noreferrer" id="mapLinkBtn" class="button button-dark" style="margin-top:8px;min-height:40px;font-size:11px;padding:0 16px">Open in Maps ↗</a>
-          </div>
+          <iframe title="Map showing Estate Lookup Interiors in Jodhpur Park, Kolkata" src="https://www.google.com/maps?q=14%2C%20Jodhpur%20Gardens%2C%20Jodhpur%20Park%2C%20Kolkata%20700045&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
 
@@ -164,10 +159,7 @@
             <button class="button button-dark" type="submit" id="cpSubmitBtn" style="width:100%;justify-content:space-between">
               Send project enquiry <span>↗</span>
             </button>
-            <p class="form-note">This form opens WhatsApp with your enquiry details pre-filled — no backend or sign-up needed.</p>
-            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
-              <span>✓</span> Opening WhatsApp with your details…
-            </div>
+            <p class="form-note">You can review everything before you send it.</p>
           </div>
         </form>
       </div>
@@ -253,6 +245,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
